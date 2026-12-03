@@ -19,7 +19,7 @@ usually includes:
 
 This repo holds the public pieces of the BalkanID MCP Server: the documentation, the client
 manifests (`.mcp.json`, `mcp.json`, `gemini-extension.json`, and the Claude and Cursor plugin
-manifests), and the MCP registry entry (`server.json`).
+manifests), the MCP registry entry (`server.json`), and the Agent Skills in `skills/`.
 
 The server itself is a hosted service at `mcp.balkanid.app`. Issues in the hosted service, in
 authentication, or in the BalkanID platform go through the same

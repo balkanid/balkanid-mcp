@@ -1,8 +1,9 @@
 # Contributing
 
 This repository is a **distribution and reference repo** for the BalkanID MCP Server — it contains
-the server manifest (`server.json`), setup documentation, and tool reference. It does not contain
-the server's source code, so there is nothing to build, run, or test here.
+the server manifest (`server.json`), plugin manifests, setup documentation, tool reference, and
+[Agent Skills](https://agentskills.io/specification) in `skills/`. It does not contain the server's
+source code, so there is nothing to build or run here. CI validates the JSON, YAML, links and skills.
 
 ## What contributions are welcome
 
@@ -13,6 +14,9 @@ the server's source code, so there is nothing to build, run, or test here.
 
 ## What doesn't belong here
 
+- Direct edits to `skills/`. Skills are maintained with the server source and copied here by
+  maintainers with `scripts/sync-skills.sh`, so edits made here would be overwritten. Open an issue
+  describing the problem with a skill instead.
 - Feature requests for the MCP server itself (new tools, behavior changes) — these should go to your
   BalkanID account team or [support@balkan.id](mailto:support@balkan.id), since this repo doesn't
   contain the server implementation.

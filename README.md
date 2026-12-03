@@ -123,6 +123,7 @@ Or add the server manually with your client's own command:
 * [One-click setup](#one-click-setup)
 * [Supported clients](#supported-clients)
 * [Plugin packaging and compatibility](#plugin-packaging-and-compatibility)
+* [Skills](#skills)
 * [What you can do with it today](#what-you-can-do-with-it-today)
 * [Authentication](#authentication)
 * [Tools](#tools)
@@ -166,10 +167,53 @@ This repository publishes the same MCP server in several package formats so clie
 | Cursor plugin | [`.cursor-plugin/plugin.json`](.cursor-plugin/plugin.json) |
 | Gemini extension | [`gemini-extension.json`](gemini-extension.json) |
 | MCP Registry | [`server.json`](server.json) |
+| [Agent Skills](https://agentskills.io/specification) | [`skills/`](skills/), read by every plugin format above |
 
 Both `mcp.json` and `.mcp.json` are intentional. Agent Plugins requires the root `mcp.json` filename
 and its portable transport vocabulary; existing clients continue to use `.mcp.json` and their native
 configuration vocabulary. Keep their endpoint settings aligned when changing either file.
+
+---
+
+## Skills
+
+Skills are step-by-step workflows that teach your assistant how to combine the BalkanID tools for a
+job. They follow the [Agent Skills](https://agentskills.io/specification) format and need the
+BalkanID MCP Server connected.
+
+| Skill | What it does |
+| --- | --- |
+| [`access-review-triage`](skills/access-review-triage/SKILL.md) | Lists your pending access review (UAR) campaign items, flags the ones that need a closer look, and approves, rejects or delegates the ones you confirm |
+
+### Install
+
+| Host | How skills arrive | Reference |
+| --- | --- | --- |
+| Claude Code | Installing the plugin loads `skills/`. Ask for an access review, or run `/balkanid:access-review-triage` | [Plugins reference](https://code.claude.com/docs/en/plugins-reference) |
+| Cursor | The Cursor plugin loads `skills/` from its default location | [Cursor plugins](https://cursor.com/docs/plugins) |
+| Gemini CLI | The extension loads `skills/` | [Extension reference](https://geminicli.com/docs/extensions/reference/) |
+| GitHub Copilot CLI, VS Code, OpenAI Codex | These hosts read the Agent Plugins layout (`plugin.json` plus `skills/`) | [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-plugins), [Codex](https://developers.openai.com/codex/plugins/build) |
+| Claude.ai (Team, Enterprise) | An organization Owner zips the skill folder (`cd skills && zip -r access-review-triage.zip access-review-triage`) and uploads it under Organization settings, Plugins & skills, Add, Upload a skill. Claude's help center doesn't say whether these skills also reach Claude Desktop | [Provision skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization) |
+| ChatGPT (Business, Enterprise, Edu) | Workspace admins can allow skill uploads and publishing. We haven't tested uploading these skills there yet | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
+
+Skills only use the tools your role and connection scopes already allow, and the access review
+skill tells your assistant to confirm with you before it approves, rejects or delegates anything.
+
+### Updating skills
+
+The skills here are copied from the BalkanID MCP Server source, where they are maintained next to
+the tools they use. Please report problems with a skill as an issue rather than editing `skills/`
+directly. Maintainers update them with:
+
+```bash
+scripts/sync-skills.sh <path-to-server-source-checkout> main
+```
+
+The script copies the skills from that ref, removes ones that were dropped, and validates the
+result. Then bump `version` in `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`,
+`gemini-extension.json` and `plugin.json` (Claude Code keeps existing installs on a version until
+it changes) and open a pull request. CI checks every skill against the spec with
+`scripts/validate_skills.py` and [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref).
 
 ---
 

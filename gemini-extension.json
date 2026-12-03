@@ -1,6 +1,6 @@
 {
   "name": "balkanid-mcp-server",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "mcpServers": {
     "balkanid-mcp-server": {
       "url": "https://mcp.balkanid.app/server/mcp"
