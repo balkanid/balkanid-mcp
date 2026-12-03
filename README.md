@@ -196,6 +196,13 @@ BalkanID MCP Server connected.
 | Claude.ai (Team, Enterprise) | An organization Owner zips the skill folder (`cd skills && zip -r access-review-triage.zip access-review-triage`) and uploads it under Organization settings, Plugins & skills, Add, Upload a skill. Claude's help center doesn't say whether these skills also reach Claude Desktop | [Provision skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization) |
 | ChatGPT (Business, Enterprise, Edu) | Workspace admins can allow skill uploads and publishing. We haven't tested uploading these skills there yet | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
 
+The hosted BalkanID MCP Server also publishes these skills itself, over the
+[MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview)
+(`io.modelcontextprotocol/skills`). Hosts that support the extension list them straight from the
+server connection, with no plugin or upload. Other MCP clients can read the same files as
+`skill://` resources. Host support for the extension is still rolling out, so check your host's
+documentation.
+
 Skills only use the tools your role and connection scopes already allow, and the access review
 skill tells your assistant to confirm with you before it approves, rejects or delegates anything.
 
