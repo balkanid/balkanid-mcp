@@ -1,84 +1,65 @@
 ---
 name: access-review-triage
-description: Triage a BalkanID access review (UAR) campaign. Lists pending review items, then approves, rejects or delegates them. Use for access reviews, certifications and campaign review queues.
+description: Work through a BalkanID access review (UAR) queue. Loads open items, flags the risky ones, and approves, rejects or delegates what the user confirms. Use for review queues and certifications.
 license: Apache-2.0
 compatibility: Needs the BalkanID MCP server connected, with write scope to act on reviews.
 ---
 
 # Access review triage
 
-Work through pending access review items with the user, then apply the decisions they confirm.
-The user decides; you prepare the queue, point out what needs a closer look, and execute.
+The user makes every decision. Get the whole queue in front of them, point out what deserves a
+closer look, and apply what they confirm.
 
-## 1. Check who is reviewing
+## 1. Load the whole queue
 
-Call `whoami()`. Note the email and roles.
+- Call `whoami()` for the user's email and role.
+- Reviewer: call `list_campaign_access_reviews` without `campaign_id`. It returns everything
+  assigned to them across campaigns. Drop items with no `campaign`: those are access request
+  reviews, not campaign reviews.
+- Risk manager or admin: find the campaign with `list_campaigns` and pass its `campaign_id`. Add
+  `reviewer_email` to see one reviewer's queue. Without a campaign, pass `reviewer_email`; the
+  tool needs one of the two.
+- Open items are `PENDING` and `OVERDUE`. Fetch both with `page_size=100`, following
+  `pagination.end_cursor` until `pagination.has_next_page` is false. `list_campaigns` pages with
+  `page_info.endCursor` instead.
 
-- **reviewer**: sees and acts only on reviews assigned to them.
-- **riskmanager** or **admin**: can also list campaigns and look at another reviewer's queue.
+## 2. Triage
 
-If the write tools are missing, the connection has no write scope. Say so and stop after step 4.
+Group items by app, then by the access under review (`entityName`). Most queues are the same
+role held by many people, so decide per group rather than per row.
 
-## 2. Find the campaign
+Put these groups first and say why:
 
-- Risk manager or admin, campaign named: `list_campaigns(page_size=100)` and match on name.
-  If it isn't on the first page, pass `page_info.endCursor` as `page_after`.
-- Reviewer: skip this step. Step 3 without `campaign_id` returns every item assigned to them;
-  group by `campaign.name`. Keep only items with a `campaign`; the others come from access
-  requests.
-- Risk manager or admin, no campaign named: pass `reviewer_email` (their own, or the reviewer
-  they are helping) in step 3 instead of `campaign_id`. One of the two is required.
+- Items with no `employee`: orphaned, shared or service accounts.
+- Items with `entityInsights` or `parentEntityInsights`: risks BalkanID has already found. Name
+  them.
+- Admin or write access held by someone whose `title` or `department` doesn't obviously need it.
 
-## 3. Load the queue
+Suggest one decision per group, with a one-line reason. Don't suggest rejecting on a hunch: if
+the data doesn't show a problem, say what needs checking and offer to delegate the items to
+someone who knows, such as the person's manager.
 
-Call `list_campaign_access_reviews(campaign_id="...", status="PENDING", page_size=100)`, then
-again with `status="OVERDUE"`. Pass `pagination.end_cursor` as `page_after` while
-`pagination.has_next_page` is true. Risk managers and admins can add `reviewer_email` to narrow
-a campaign to one reviewer's queue.
+## 3. Act on what the user confirms
 
-Other open statuses (such as WAITING_FOR_INFO) come from
-`filter_dimension_options(filter_type="REVIEWS", field_name="status")`. Don't guess them.
+Read back the review IDs and the decision, get a yes, then call:
 
-## 4. Triage
+- `approve_reviews(review_ids, reason)`
+- `reject_reviews(review_ids, reason)`
+- `delegate_reviews(review_ids, assign_to_employee_email, current_reviewer_id, reason)`.
+  `current_reviewer_id` is the email of the reviewer the items sit with now, usually the user's
+  own.
 
-Show a compact table, grouped by app and then by entity: employee, identity, entity under
-review, insights. Put first the items that need a closer look:
-
-- no linked employee, or an employee who looks terminated or has moved team;
-- privileged-sounding or admin entities;
-- any `entityInsights` or `parentEntityInsights`.
-
-Suggest a decision per group with a one-line reason, then ask the user to confirm or change it.
-[references/review-fields.md](references/review-fields.md) explains each field.
-
-## 5. Act on confirmed items only
-
-Repeat the exact review IDs and decision back, get an explicit yes, then call one tool per
-decision:
-
-- `approve_reviews(review_ids=[...], reason="...")`
-- `reject_reviews(review_ids=[...], reason="...")`
-- `delegate_reviews(review_ids=[...], assign_to_employee_email="...", current_reviewer_id="...", reason="...")`
-
-For `delegate_reviews`, `current_reviewer_id` is the email of the reviewer the items sit with
-now: the caller's own email from `whoami()` when delegating their own items. Always pass a
-`reason`; it goes into the audit trail.
-
-Decisions can still change until the campaign is completed. Then denied access is removed,
-ticketed or sent to its owners as a notification, depending on how the tenant is set up
+Before the first rejection, tell the user what it leads to. Decisions can change until the
+campaign is completed. After that, rejected access is removed, ticketed or sent to its owner,
+depending on the tenant's setup
 ([review statuses](https://docs.balkan.id/user-access-reviews/access-review-management/tracking-campaigns-and-performing-access-reviews/understanding-review-statuses)).
-Make sure the user knows that before rejecting.
 
-## 6. Report
+Don't use `approve_request` or `reject_request` here. They act on access requests, not campaign
+reviews.
 
-From each response, report the succeeded count, then every skipped or failed item with its
-reason, and any items "not found or not assigned to you". If the response has `event_ids`
-(more than 100 items), the work is running in the background: list the queue again to confirm.
-Finish by showing what is still pending.
+## 4. Report
 
-## Don't
-
-- Approve or reject anything the user hasn't confirmed item by item or group by group.
-- Use `approve_request(...)` or `reject_request(...)` here. Those act on access requests, not
-  campaign reviews.
-- Invent review IDs, emails or status values.
+For each call, give the number that succeeded, then every skipped or failed item with its reason,
+including "not found or not assigned to you". Calls on more than 100 items finish in the
+background (the response has `event_ids`), so list the queue again before reporting. End with
+what is still open.
