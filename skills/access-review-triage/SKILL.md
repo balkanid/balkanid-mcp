@@ -3,6 +3,9 @@ name: access-review-triage
 description: Work through a BalkanID access review (UAR) queue. Loads open items, flags the risky ones, and approves, rejects or delegates what the user confirms. Use for review queues and certifications.
 license: Apache-2.0
 compatibility: Needs the BalkanID MCP server connected, with write scope to act on reviews.
+metadata:
+  role: reviewer
+  scope: write
 ---
 
 # Access review triage
