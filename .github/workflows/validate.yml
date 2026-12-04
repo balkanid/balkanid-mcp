@@ -48,6 +48,34 @@ jobs:
         run: |
           check-jsonschema --schemafile https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json server.json
 
+  skills:
+    name: Validate skills against the Agent Skills spec
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install skills-ref
+        run: pip install skills-ref==0.1.1
+      - name: Check skills
+        run: |
+          set -e
+          for d in skills/*/; do
+            agentskills validate "$d"
+          done
+
+  version:
+    name: Bump the plugin version with skill or MCP config changes
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check plugin version
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: scripts/plugin-version.sh check "origin/$BASE_REF"
+
   links:
     name: Check for dead links
     runs-on: ubuntu-latest
