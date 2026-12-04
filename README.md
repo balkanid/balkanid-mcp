@@ -218,8 +218,7 @@ validates the result, then bumps the plugin version with `scripts/plugin-version
 Maintainers with access to the source can run the same script by hand:
 
 ```bash
-scripts/sync-skills.sh <path-to-server-source-checkout> main
-scripts/plugin-version.sh bump
+scripts/sync-skills.sh <path-to-server-source-checkout> main && scripts/plugin-version.sh bump
 ```
 
 Hosts such as Claude Code keep existing installs on a version until it changes, so CI fails a pull
