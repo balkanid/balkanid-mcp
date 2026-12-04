@@ -201,26 +201,31 @@ The hosted BalkanID MCP Server also publishes these skills itself, over the
 (`io.modelcontextprotocol/skills`). Hosts that support the extension list them straight from the
 server connection, with no plugin or upload. Other MCP clients can read the same files as
 `skill://` resources. Host support for the extension is still rolling out, so check your host's
-documentation.
+documentation. The plugin's own connection sends an `X-BalkanID-MCP-Client: plugin` header and
+gets no skills from the server, so plugin users see each skill once.
 
-Skills only use the tools your role and connection scopes already allow, and the access review
+The server lists a skill only to users whose role and connection scopes can use it. Skills only
+use the tools your role and scopes already allow, and the access review
 skill tells your assistant to confirm with you before it approves, rejects or delegates anything.
 
 ### Updating skills
 
 The skills here are copied from the BalkanID MCP Server source, where they are maintained next to
 the tools they use. Please report problems with a skill as an issue rather than editing `skills/`
-directly. Maintainers update them with:
+directly. When a skill changes there, a bot opens a pull request here from `chore/sync-skills`: it
+runs `scripts/sync-skills.sh`, which copies the skills, removes ones that were dropped and
+validates the result, then bumps the plugin version with `scripts/plugin-version.sh bump`.
+Maintainers with access to the source can run the same script by hand:
 
 ```bash
 scripts/sync-skills.sh <path-to-server-source-checkout> main
+scripts/plugin-version.sh bump
 ```
 
-The script copies the skills from that ref, removes ones that were dropped, and validates the
-result. Then bump `version` in `.claude-plugin/marketplace.json`, `.cursor-plugin/plugin.json`,
-`gemini-extension.json` and `plugin.json` (Claude Code keeps existing installs on a version until
-it changes) and open a pull request. CI checks every skill against the spec with
-`scripts/validate_skills.py` and [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref).
+Hosts such as Claude Code keep existing installs on a version until it changes, so CI fails a pull
+request that changes `skills/` or an MCP server config without a version bump. It also checks
+every skill against the spec with `scripts/validate_skills.py` and
+[skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref).
 
 ---
 

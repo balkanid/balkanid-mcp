@@ -81,4 +81,4 @@ fi
 
 echo "sync-skills: copied ${#copied[@]} skill(s) from $LABEL: ${copied[*]}"
 python3 "${REPO_ROOT}/scripts/validate_skills.py"
-echo "sync-skills: next, bump the plugin version (see README, Skills) and open a pull request."
+echo "sync-skills: if skills/ changed, run scripts/plugin-version.sh bump and open a pull request."

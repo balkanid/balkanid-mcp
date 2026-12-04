@@ -14,9 +14,9 @@ source code, so there is nothing to build or run here. CI validates the JSON, YA
 
 ## What doesn't belong here
 
-- Direct edits to `skills/`. Skills are maintained with the server source and copied here by
-  maintainers with `scripts/sync-skills.sh`, so edits made here would be overwritten. Open an issue
-  describing the problem with a skill instead.
+- Direct edits to `skills/`. Skills are maintained with the server source and copied here by a
+  sync bot, so edits made here would be overwritten. Open an issue describing the problem with a
+  skill instead.
 - Feature requests for the MCP server itself (new tools, behavior changes) — these should go to your
   BalkanID account team or [support@balkan.id](mailto:support@balkan.id), since this repo doesn't
   contain the server implementation.
