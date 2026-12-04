@@ -194,7 +194,6 @@ BalkanID MCP Server connected.
 | Gemini CLI | The extension loads `skills/` | [Extension reference](https://geminicli.com/docs/extensions/reference/) |
 | GitHub Copilot CLI, VS Code, OpenAI Codex | These hosts read the Agent Plugins layout (`plugin.json` plus `skills/`) | [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-plugins), [Codex](https://developers.openai.com/codex/plugins/build) |
 | Claude.ai (Team, Enterprise) | An organization Owner zips the skill folder (`cd skills && zip -r access-review-triage.zip access-review-triage`) and uploads it under Organization settings, Plugins & skills, Add, Upload a skill. Claude's help center doesn't say whether these skills also reach Claude Desktop | [Provision skills for your organization](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization) |
-| ChatGPT (Business, Enterprise, Edu) | Workspace admins can allow skill uploads and publishing. We haven't tested uploading these skills there yet | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
 
 The hosted BalkanID MCP Server also publishes these skills itself, over the
 [MCP Skills extension](https://modelcontextprotocol.io/extensions/skills/overview)
@@ -205,25 +204,19 @@ documentation. The plugin's own connection sends an `X-BalkanID-MCP-Client: plug
 gets no skills from the server, so plugin users see each skill once.
 
 The server lists a skill only to users whose role and connection scopes can use it. Skills only
-use the tools your role and scopes already allow, and the access review
-skill tells your assistant to confirm with you before it approves, rejects or delegates anything.
+use the tools your role and scopes already allow, and the access review skill tells your
+assistant to confirm with you before it approves, rejects or delegates anything.
 
 ### Updating skills
 
 The skills here are copied from the BalkanID MCP Server source, where they are maintained next to
 the tools they use. Please report problems with a skill as an issue rather than editing `skills/`
-directly. When a skill changes there, a bot opens a pull request here from `chore/sync-skills`: it
-runs `scripts/sync-skills.sh`, which copies the skills, removes ones that were dropped and
-validates the result, then bumps the plugin version with `scripts/plugin-version.sh bump`.
-Maintainers with access to the source can run the same script by hand:
-
-```bash
-scripts/sync-skills.sh <path-to-server-source-checkout> main && scripts/plugin-version.sh bump
-```
+directly. When a skill changes there, a bot opens a pull request here from `chore/sync-skills`
+with the new copy and a plugin version bump.
 
 Hosts such as Claude Code keep existing installs on a version until it changes, so CI fails a pull
-request that changes `skills/` or an MCP server config without a version bump. It also checks
-every skill against the spec with `scripts/validate_skills.py` and
+request that changes `skills/` or an MCP server config without one; run
+`scripts/plugin-version.sh bump`. CI also checks every skill against the spec with
 [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref).
 
 ---

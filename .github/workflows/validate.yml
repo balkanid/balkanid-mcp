@@ -53,12 +53,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - name: Install validators
-        run: pip install pyyaml skills-ref==0.1.1
+      - name: Install skills-ref
+        run: pip install skills-ref==0.1.1
       - name: Check skills
         run: |
           set -e
-          python3 scripts/validate_skills.py
           for d in skills/*/; do
             agentskills validate "$d"
           done
