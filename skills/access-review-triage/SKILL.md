@@ -16,10 +16,11 @@ closer look, and apply what they confirm.
 - Reviewer: call `list_campaign_access_reviews` without `campaign_id`. It returns everything
   assigned to them across campaigns. Drop items with no `campaign`: those are access request
   reviews, not campaign reviews.
-- Risk manager or admin: find the campaign with `list_campaigns` and pass its `campaign_id`. Add
-  `reviewer_email` to see one reviewer's queue. Without a campaign, pass `reviewer_email`; the
-  tool needs one of the two.
-- Open items are `PENDING` and `OVERDUE`. Fetch both with `page_size=100`, following
+- Risk Manager or Administrator: find the campaign with `list_campaigns` and pass its
+  `campaign_id`. Add `reviewer_email` to see one reviewer's queue. Without a campaign, pass
+  `reviewer_email`; the tool needs one of the two.
+- Open items are `PENDING`, `OVERDUE`, `WAITING_FOR_INFO` and `OVERDUE_WAITING_FOR_INFO`. The
+  `status` filter takes one value, so fetch each with `page_size=100`, following
   `pagination.end_cursor` until `pagination.has_next_page` is false. `list_campaigns` pages with
   `page_info.endCursor` instead.
 
@@ -46,8 +47,8 @@ Read back the review IDs and the decision, get a yes, then call:
 - `approve_reviews(review_ids, reason)`
 - `reject_reviews(review_ids, reason)`
 - `delegate_reviews(review_ids, assign_to_employee_email, current_reviewer_id, reason)`.
-  `current_reviewer_id` is the email of the reviewer the items sit with now, usually the user's
-  own.
+  `current_reviewer_id` is the email of the reviewer to replace, usually the user's own. A
+  Reviewer can only name themselves.
 
 Before the first rejection, tell the user what it leads to. Decisions can change until the
 campaign is completed. After that, rejected access is removed, ticketed or sent to its owner,
@@ -60,6 +61,6 @@ reviews.
 ## 4. Report
 
 For each call, give the number that succeeded, then every skipped or failed item with its reason,
-including "not found or not assigned to you". Calls on more than 100 items finish in the
-background (the response has `event_ids`), so list the queue again before reporting. End with
-what is still open.
+including "not found, not started, or not assigned to you". Calls on more than 100 items finish
+in the background (the response has `event_ids`), so list the queue again before reporting. End
+with what is still open.
