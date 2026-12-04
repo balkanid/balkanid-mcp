@@ -4,12 +4,12 @@
 # Usage: scripts/sync-skills.sh <server-checkout> [<git-ref>]
 #
 #   <server-checkout>  Path to a local git checkout of the MCP server source. Skills live in its
-#                      skills/ folder. The source repository is not public, so only maintainers
+#                      mcp_skills/ folder. The source repository is not public, so only maintainers
 #                      with access can run this; nothing here needs credentials.
 #   <git-ref>          Optional branch, tag or commit to copy from (for example main). Without
 #                      it, the checkout's working tree is copied as-is.
 #
-# Folders starting with "_" or "." and files directly under skills/ are not skills and are not
+# Folders starting with "_" or "." and files directly under mcp_skills/ are not skills and are not
 # copied. Skills that no longer exist in the source are removed here. The result is validated
 # with scripts/validate_skills.py.
 set -euo pipefail
@@ -24,6 +24,7 @@ SOURCE="$1"
 REF="${2:-}"
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 DEST="${REPO_ROOT}/skills"
+SRC_DIR="mcp_skills"
 
 if [[ ! -d "$SOURCE" ]]; then
   echo "sync-skills: '$SOURCE' is not a directory. Pass the path to a local checkout of the MCP server source." >&2
@@ -42,21 +43,21 @@ if [[ -n "$REF" ]]; then
     echo "sync-skills: ref '$REF' not found in '$SOURCE'. Fetch it first (git -C '$SOURCE' fetch)." >&2
     exit 1
   fi
-  if ! git -C "$SOURCE" cat-file -e "${COMMIT}:skills" 2>/dev/null; then
-    echo "sync-skills: '$REF' has no skills/ folder." >&2
+  if ! git -C "$SOURCE" cat-file -e "${COMMIT}:${SRC_DIR}" 2>/dev/null; then
+    echo "sync-skills: '$REF' has no ${SRC_DIR}/ folder." >&2
     exit 1
   fi
-  git -C "$SOURCE" archive "$COMMIT" skills | tar -x -C "$STAGE"
+  git -C "$SOURCE" archive "$COMMIT" "$SRC_DIR" | tar -x -C "$STAGE"
   LABEL="$REF ($COMMIT)"
 else
-  if [[ ! -d "$SOURCE/skills" ]]; then
-    echo "sync-skills: '$SOURCE' has no skills/ folder." >&2
+  if [[ ! -d "$SOURCE/$SRC_DIR" ]]; then
+    echo "sync-skills: '$SOURCE' has no ${SRC_DIR}/ folder." >&2
     exit 1
   fi
-  cp -R "$SOURCE/skills" "$STAGE/skills"
+  cp -R "$SOURCE/$SRC_DIR" "$STAGE/$SRC_DIR"
   COMMIT="$(git -C "$SOURCE" rev-parse HEAD)"
   LABEL="working tree at $COMMIT"
-  if [[ -n "$(git -C "$SOURCE" status --porcelain -- skills)" ]]; then
+  if [[ -n "$(git -C "$SOURCE" status --porcelain -- "$SRC_DIR")" ]]; then
     LABEL="$LABEL, with uncommitted changes"
   fi
 fi
@@ -64,7 +65,7 @@ fi
 copied=()
 mkdir -p "$DEST"
 find "$DEST" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
-for dir in "$STAGE"/skills/*/; do
+for dir in "$STAGE/$SRC_DIR"/*/; do
   name="$(basename "$dir")"
   case "$name" in _* | .*) continue ;; esac
   [[ -f "$dir/SKILL.md" ]] || continue
