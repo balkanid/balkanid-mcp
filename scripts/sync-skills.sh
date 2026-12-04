@@ -10,8 +10,8 @@
 #                      it, the checkout's working tree is copied as-is.
 #
 # Folders starting with "_" or "." and files directly under modules/skills/ are not skills and
-# are not copied. Skills that no longer exist in the source are removed here. The result is validated
-# with scripts/validate_skills.py.
+# are not copied. Skills that no longer exist in the source are removed here. The result is
+# validated with scripts/validate_skills.py.
 set -euo pipefail
 
 usage() {
