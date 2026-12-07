@@ -2,7 +2,7 @@
   "name": "balkanid",
   "displayName": "BalkanID MCP",
   "description": "Identity security and governance for humans, non-humans and AI agents.",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": {
     "name": "BalkanID",
     "url": "https://www.balkan.id"
