@@ -11,6 +11,6 @@
   "repository": "https://github.com/balkanid/balkanid-mcp",
   "license": "Apache-2.0",
   "keywords": ["balkanid", "mcp", "identity", "access-management", "iga"],
-  "logo": ".claude-plugin/icon.png",
+  "logo": "assets/logo.png",
   "mcpServers": "./.mcp.json"
 }

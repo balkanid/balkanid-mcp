@@ -1,5 +1,5 @@
 <p align="center">
-  <img src=".claude-plugin/icon.png" alt="BalkanID" width="96">
+  <img src="assets/logo.png" alt="BalkanID" width="96">
 </p>
 
 <h1 align="center">BalkanID MCP Server</h1>
