@@ -11,13 +11,13 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 # Each file carries exactly one "version" key.
-MANIFESTS=(plugin.json .cursor-plugin/plugin.json gemini-extension.json .claude-plugin/marketplace.json)
+MANIFESTS=(plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json gemini-extension.json)
 WATCHED=(skills .mcp.json mcp.json gemini-extension.json)
 
 version_of() { # <file> [<ref>]
   local json
   if [[ -n "${2:-}" ]]; then json="$(git show "$2:$1" 2>/dev/null)" || return 0; else json="$(cat "$1")"; fi
-  jq -r '.version // .plugins[0].version // empty' <<<"$json"
+  jq -r '.version // empty' <<<"$json"
 }
 
 current="$(version_of "${MANIFESTS[0]}")"
