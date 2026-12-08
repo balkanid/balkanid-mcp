@@ -4,10 +4,16 @@
   "description": "Identity security and governance for humans, non-humans and AI agents.",
   "version": "1.1.2",
   "author": {
-    "name": "BalkanID"
+    "name": "BalkanID",
+    "url": "https://www.balkan.id"
   },
+  "homepage": "https://balkan.id",
+  "repository": "https://github.com/balkanid/balkanid-mcp",
+  "license": "Apache-2.0",
+  "keywords": ["balkanid", "mcp", "identity", "access-management", "iga", "non-human-identity", "access-reviews"],
   "icon": "./assets/logo.png",
   "documentationUrl": "https://docs.balkan.id/balkanid-mcp",
+  "supportUrl": "https://support.balkan.id",
   "privacyPolicyUrl": "https://docs.balkan.id/terms-and-conditions/privacy-policy",
   "termsOfServiceUrl": "https://docs.balkan.id/terms-and-conditions/terms-of-service",
   "mcpServers": "./.mcp.json"
