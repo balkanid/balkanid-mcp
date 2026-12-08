@@ -185,7 +185,7 @@ BalkanID MCP Server connected.
 | --- | --- |
 | [`access-review-triage`](skills/access-review-triage/SKILL.md) | Lists your pending access review (UAR) campaign items, flags the ones that need a closer look, and approves, rejects or delegates the ones you confirm |
 | [`access-review-campaign-setup`](skills/access-review-campaign-setup/SKILL.md) | Builds an access review campaign's filter from live values or a saved filter, previews how many reviews it creates, sets reviewers, and creates the campaign as a draft you launch yourself |
-| [`entitlements-file-convert`](skills/entitlements-file-convert/SKILL.md) | Converts an app's user and access export (CSV, Excel or PDF) into BalkanID's entitlements CSV. Administrators only; needs code execution |
+| [`entitlements-file-convert`](skills/entitlements-file-convert/SKILL.md) | Converts an app's user and access export (CSV, Excel or PDF) into BalkanID's entitlements CSV. Administrators only; needs code execution. If your host can search the web, it reads the app's public docs on roles and permissions, searching by the app's name and report name only; file contents never go into a search |
 | [`entitlements-file-upload`](skills/entitlements-file-upload/SKILL.md) | Uploads a user and access file to a BalkanID custom application once you confirm, then checks what BalkanID synced: by count always, and record by record when the file is small enough or your host keeps tool results out of the conversation, otherwise by sample. Administrators only; code execution makes the check exact |
 
 ### Install
