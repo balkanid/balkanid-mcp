@@ -74,7 +74,20 @@ jobs:
       - name: Check plugin version
         env:
           BASE_REF: ${{ github.base_ref }}
-        run: scripts/plugin-version.sh check "origin/$BASE_REF"
+        # Hosts such as Claude Code keep installs on a version until it changes.
+        run: |
+          manifests=(plugin.json .claude-plugin/plugin.json .cursor-plugin/plugin.json gemini-extension.json)
+          version="$(jq -r .version "${manifests[@]}" | sort -u)"
+          if [[ "$version" == *$'\n'* ]]; then
+            echo "::error::The manifests disagree on the version: $(echo $version)"
+            exit 1
+          fi
+          git diff --quiet "origin/$BASE_REF" -- skills .mcp.json mcp.json gemini-extension.json && exit 0
+          previous="$(git show "origin/$BASE_REF:plugin.json" | jq -r .version)"
+          if [[ "$version" == "$previous" || "$(printf '%s\n' "$previous" "$version" | sort -V | tail -1)" != "$version" ]]; then
+            echo "::error::skills or an MCP config changed; raise the patch version in ${manifests[*]}"
+            exit 1
+          fi
 
   links:
     name: Check for dead links
