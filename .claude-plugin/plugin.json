@@ -14,7 +14,7 @@
   "keywords": ["balkanid", "mcp", "identity", "access-management", "iga", "non-human-identity", "access-reviews"],
   "icon": "./assets/logo.png",
   "documentationUrl": "https://docs.balkan.id/balkanid-mcp",
-  "supportUrl": "https://github.com/balkanid/balkanid-mcp/issues",
+  "supportUrl": "https://support.balkan.id",
   "privacyPolicyUrl": "https://docs.balkan.id/terms-and-conditions/privacy-policy",
   "termsOfServiceUrl": "https://docs.balkan.id/terms-and-conditions/terms-of-service",
   "mcpServers": "./.mcp.json"
