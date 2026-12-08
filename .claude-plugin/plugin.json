@@ -6,7 +6,7 @@
   "author": {
     "name": "BalkanID"
   },
-  "icon": "./assets/logo.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://docs.balkan.id/balkanid-mcp",
   "privacyPolicyUrl": "https://docs.balkan.id/terms-and-conditions/privacy-policy",
   "termsOfServiceUrl": "https://docs.balkan.id/terms-and-conditions/terms-of-service",

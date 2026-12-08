@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.png" alt="BalkanID" width="96">
+  <img src=".claude-plugin/icon.png" alt="BalkanID" width="96">
 </p>
 
 <h1 align="center">BalkanID MCP Server</h1>
@@ -218,8 +218,9 @@ directly. When a skill changes there, a bot opens a pull request here from `chor
 with the new copy and a plugin version bump.
 
 Hosts such as Claude Code keep existing installs on a version until it changes, so CI fails a pull
-request that changes `skills/` or an MCP server config without one; run
-`scripts/plugin-version.sh bump`. CI also checks every skill against the spec with
+request that changes `skills/` or an MCP server config without one. Raise the patch version in
+`plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json` and
+`gemini-extension.json`. CI also checks every skill against the spec with
 [skills-ref](https://github.com/agentskills/agentskills/tree/main/skills-ref).
 
 ---
