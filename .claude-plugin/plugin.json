@@ -8,7 +8,7 @@
     "email": "support@balkan.id",
     "url": "https://www.balkan.id"
   },
-  "homepage": "https://docs.balkan.id/balkanid-mcp",
+  "homepage": "https://balkan.id",
   "repository": "https://github.com/balkanid/balkanid-mcp",
   "license": "Apache-2.0",
   "keywords": ["balkanid", "mcp", "identity", "access-management", "iga", "non-human-identity", "access-reviews"],
