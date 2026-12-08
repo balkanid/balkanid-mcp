@@ -184,12 +184,15 @@ BalkanID MCP Server connected.
 | Skill | What it does |
 | --- | --- |
 | [`access-review-triage`](skills/access-review-triage/SKILL.md) | Lists your pending access review (UAR) campaign items, flags the ones that need a closer look, and approves, rejects or delegates the ones you confirm |
+| [`access-review-campaign-setup`](skills/access-review-campaign-setup/SKILL.md) | Builds an access review campaign's filter from live values or a saved filter, previews how many reviews it creates, sets reviewers, and creates the campaign as a draft you launch yourself |
+| [`entitlements-file-convert`](skills/entitlements-file-convert/SKILL.md) | Converts an app's user and access export (CSV, Excel or PDF) into BalkanID's entitlements CSV. Administrators only; needs code execution |
+| [`entitlements-file-upload`](skills/entitlements-file-upload/SKILL.md) | Uploads a user and access file to a BalkanID custom application once you confirm, then checks what BalkanID synced: by count always, and record by record when the file is small enough or your host keeps tool results out of the conversation, otherwise by sample. Administrators only; code execution makes the check exact |
 
 ### Install
 
 | Host | How skills arrive | Reference |
 | --- | --- | --- |
-| Claude Code | Installing the plugin loads `skills/`. Ask for an access review, or run `/balkanid:access-review-triage` | [Plugins reference](https://code.claude.com/docs/en/plugins-reference) |
+| Claude Code | Install the plugin with `/plugin install balkanid --marketplace balkanid/balkanid-mcp` (Claude Code 2.1.275 or later). It loads `skills/`. Ask for an access review, or run `/balkanid:access-review-triage` | [Plugins reference](https://code.claude.com/docs/en/plugins-reference) |
 | Cursor | The Cursor plugin loads `skills/` from its default location | [Cursor plugins](https://cursor.com/docs/plugins) |
 | Gemini CLI | The extension loads `skills/` | [Extension reference](https://geminicli.com/docs/extensions/reference/) |
 | GitHub Copilot CLI, VS Code, OpenAI Codex | These hosts read the Agent Plugins layout (`plugin.json` plus `skills/`) | [Copilot CLI](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference), [VS Code](https://code.visualstudio.com/docs/copilot/customization/agent-plugins), [Codex](https://developers.openai.com/codex/plugins/build) |
