@@ -61,7 +61,8 @@ List the integrations as filters name them with
 `filter_dimension_options(filter_type="ENTITY_RELATIONS", field_name="integration")`. Each
 option's value (such as `google/<id>`) is what `integration` takes in a filter and what
 `integration_id` takes in the calls below; its display is the name to match against the user's
-words. Prefer `integration` to `app`, which must match the display name exactly.
+words. Prefer `integration` to `app`, which must match the application id (such as `okta`) or
+the display name exactly.
 
 `list_integrations(status="")` shows each integration's owners, status and last sync, inactive
 ones included. A campaign is a
@@ -110,7 +111,8 @@ Run `preview_campaign_filter(entity_relation_filter={...})` on every version of 
 matching access is one review, so the total is the campaign's size. Show the user:
 
 - The total and the count per integration. Zero for an integration that should be in the campaign
-  usually means a wrong value or name; recheck it with `filter_dimension_options`.
+  usually means a wrong value or name; recheck it with `filter_dimension_options`. Null isn't zero:
+  the filter matches too much to count in time, so narrow it before creating the campaign.
 - A few sample rows, so they can see what reviewers will get.
 - Anything surprising: a count far above what they expect usually means a missing exclusion.
 

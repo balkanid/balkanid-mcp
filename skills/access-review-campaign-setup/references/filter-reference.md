@@ -11,7 +11,9 @@ Access-level fields:
 - `integration`: the integration as `<app>/<id>`, listed by
   `filter_dimension_options(filter_type="ENTITY_RELATIONS", field_name="integration")`.
   Prefer it to `app`.
-- `app`: the integration's display name, matched exactly and case-sensitively.
+- `app`: the application id, such as `okta`, which matches every integration of that application,
+  or an integration's display name. `_eq`, `_in` and `_regex` are case-sensitive, so `Okta` matches
+  only an integration named `Okta`; `_containing` and `_containingIn` ignore case.
 - `permission`: the permission or privilege the access grants.
 - `connectionProviderName`, `connectionProviderType`: the group or role the access comes
   through; empty for direct access.
@@ -36,6 +38,11 @@ For `fromEntity` and `toEntity` fields, prefix the field, as in `fromEntity.stat
 ## Operators
 
 - `_eq` (one value), `_in` (a list), `_regex`, `_containing`, `_containingIn`.
+- Id fields take only `_eq` or `_in`, and exactly one of them: `integration` (at the top level
+  and on `fromEntity` / `toEntity`) and `fromEntity.employee.managerId`. To match every
+  integration of one application, use `app` with the application id, such as `okta`. Then pass
+  those integrations as `integration_ids` to `preview_campaign_filter` to get the count per
+  integration.
 - There is no not-equal and no not-in. Negate with `_not`.
 - Fields in one object must all match (AND). Use `_or: [...]` for alternatives and
   `_and: [...]` to combine blocks. `_and`, `_or` and `_not` work at every level, including inside

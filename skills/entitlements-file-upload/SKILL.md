@@ -72,7 +72,9 @@ with code, feeding it the ids and fields from each page, not by reading the page
   - `list_entity_relations(integration="<id>", from_type="identity", page_size=1)`: `total_count`
     must equal direct accesses, plus inherited accesses, plus accounts with no access. Each account
     with no access has one relation to a resource named No Access, source id `no_access`.
-  - When `hasSoftTotal` is true the count is an estimate; rely on the record check below.
+  - When `hasSoftTotal` is true the count is an estimate, and when `total_count` is null it couldn't
+    be counted in time (not zero); rely on the record check below. If that check is only a sample,
+    tell the user the number of accesses could not be verified.
   - The same call with `to_type="connection"`, `"resource"` and `"identity"` splits the total:
     accesses to roles and groups, accesses to resources plus No Access, and accesses that went to
     an account because an access id equals an account id (must be 0).
