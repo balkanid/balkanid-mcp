@@ -39,10 +39,10 @@ Put these groups first and say why:
   them.
 - Admin or write access held by someone whose `title` or `department` doesn't obviously need it.
 
-Suggest one decision per group, with a one-line reason. Split off any item whose flags differ
-from the rest of its group. Don't suggest rejecting on a hunch: if
-the data doesn't show a problem, say what needs checking and offer to delegate the items to
-someone who knows, such as the person's manager.
+Suggest one decision per group and say in a line why. That note is for the user, not the audit
+trail. Split off any item whose flags differ from the rest of its group. Don't suggest rejecting
+on a hunch: if the data doesn't show a problem, say what needs checking and offer to delegate the
+items to someone who knows, such as the person's manager.
 
 ## 3. Act on what the user confirms
 
@@ -55,6 +55,9 @@ then call:
   `current_reviewer_id` is the email of the reviewer to replace, from the item's `reviewers`
   and usually the user's own, so make one call per current reviewer. A Reviewer can only name
   themselves.
+
+`reason` goes into the audit trail as the reviewer's own words. Pass the user's own reason exactly
+as given, else omit it or ask. Never pass your triage note or write one for them.
 
 Before the first rejection, tell the user what it leads to. Decisions can change until the
 campaign is completed. After that, rejected access is removed, ticketed or sent to its owner,
